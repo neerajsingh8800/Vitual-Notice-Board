@@ -1,0 +1,200 @@
+/* --- Global Reset and Body Styling --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #007bff;
+    margin-bottom: 30px;
+}
+
+.container, .panel {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px; /* Increased max-width for better display */
+    margin-bottom: 20px;
+}
+
+/* --- Auth/Form Styles --- */
+input[type="text"], input[type="password"], input[type="date"], textarea, select {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Adjust Admin Post Form Layout (If inputs are on one line) */
+#notice-form input, #notice-form textarea, #notice-form select {
+    width: 100%; /* Default to full width for stacking */
+}
+/* Optional: If you want form fields to be horizontal, uncomment this */
+/*
+#notice-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; 
+    gap: 10px;
+    align-items: end;
+}
+#notice-form button {
+    grid-column: span 3;
+}
+*/
+
+
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.logout-btn {
+    float: right;
+    background-color: #dc3545;
+    text-decoration: none; /* Make the logout button look like a button */
+    padding: 10px 15px;
+    border-radius: 4px;
+    color: white;
+}
+
+.logout-btn:hover {
+    background-color: #c82333;
+}
+
+.error {
+    color: #dc3545;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* --- Notice Display (Modern Card Style) --- */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#search-bar {
+    flex-grow: 1;
+}
+
+.notices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding-top: 10px; 
+}
+
+.notice-card {
+    border: 1px solid #e0e0e0;
+    padding: 15px;
+    border-radius: 8px; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    background-color: #ffffff;
+    position: relative; /* **CRITICAL: For positioning the delete button** */
+    border-left: 5px solid; 
+    cursor: pointer; 
+    transition: transform 0.2s, box-shadow 0.2s; 
+    min-height: 150px; /* Ensures cards are roughly the same size */
+}
+
+.notice-card:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.notice-card h3 {
+    margin-top: 0;
+    color: #007bff;
+    font-size: 1.1em;
+}
+
+.notice-card p {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.notice-card small {
+    display: block;
+    margin-top: 5px;
+    color: #888;
+    font-size: 0.8em;
+}
+
+/* --- ADMIN DELETE BUTTON STYLING (The core fix) --- */
+.delete-btn {
+    /* Override default button styles */
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    
+    /* **Positioning the button in the top right corner** */
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    
+    color: #dc3545; /* Red color for delete */
+    font-size: 1.5em; 
+    line-height: 1;
+    z-index: 10;
+}
+
+.delete-btn:hover {
+    background: none;
+    color: #c82333; 
+    transform: scale(1.1);
+}
+
+/* Hide the Delete button unless specifically placed by JavaScript */
+.admin-actions button {
+    /* This style is mainly for the detailed view if needed, but not used for the card overlay button */
+    padding: 5px 10px;
+    font-size: 0.8em;
+    margin-right: 5px;
+}
+
+/* --- Category Colors --- */
+.Exam { border-left-color: #ffc107; }
+.Event { border-left-color: #28a745; }
+.Holiday { border-left-color: #17a2b8; }
+.General { border-left-color: #6c757d; }
+
+/* --- Detail View Styling --- */
+#detail-view {
+    /* styles already defined in admin_dashboard.html, but keep consistent */
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+    border-left: 5px solid #007bff;
+}

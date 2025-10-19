@@ -1,0 +1,2 @@
+# Set the server to load the custom welcome page first
+DirectoryIndex welcome.html index.php

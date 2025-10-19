@@ -1,0 +1,8 @@
+[2025-10-05 09:19:32] Skipped empty file path.
+[2025-10-05 09:19:32] Trying to delete: C:\xampp\htdocs\Virtual Notice Board/uploads/1759647608_68e217789e647.pdf
+[2025-10-05 09:19:32] Deleted file: C:\xampp\htdocs\Virtual Notice Board/uploads/1759647608_68e217789e647.pdf
+[2025-10-06 13:34:06] Trying to delete: C:\xampp\htdocs\Virtual Notice Board/uploads/1759749128_68e3a408a02ff.pdf
+[2025-10-06 13:34:06] Deleted file: C:\xampp\htdocs\Virtual Notice Board/uploads/1759749128_68e3a408a02ff.pdf
+[2025-10-06 13:34:06] Trying to delete: C:\xampp\htdocs\Virtual Notice Board/uploads/1759749186_68e3a44239c1d.pdf
+[2025-10-06 13:34:06] Deleted file: C:\xampp\htdocs\Virtual Notice Board/uploads/1759749186_68e3a44239c1d.pdf
+[2025-10-06 13:34:06] Skipped empty file path.

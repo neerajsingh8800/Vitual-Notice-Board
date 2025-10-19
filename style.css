@@ -1,0 +1,391 @@
+/* --- Global Reset and Body Styling (Restored) --- */
+* {
+    box-sizing: border-box; 
+    font-family: Arial, sans-serif; /* Restore original font */
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9; /* Restore original light background */
+    color: #333;
+    margin: 0;
+    padding: 0; /* Changed to 0 as sidebar handles padding */
+    display: flex; /* Used for the app-wrapper now */
+}
+/* Center content for non-dashboard pages (like Login and Welcome) */
+.login-page-wrapper, .welcome-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+h1 {
+    color: #007bff;
+    margin-bottom: 30px;
+}
+
+/* --- General Containers (Restored) --- */
+.container, .panel {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px; /* Use a slightly wider max for the dashboard content */
+    margin-bottom: 20px;
+}
+
+/* --- Sidebar & Dashboard Layout (Minimal New CSS) --- */
+.app-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+.sidebar {
+    width: 250px;
+    background: #2c3e50; /* Dark sidebar color */
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+.sidebar h2 {
+    color: white; /* Ensure sidebar heading is visible */
+    font-size: 1.5em;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.sidebar i {
+    margin-right: 10px;
+}
+.nav-link {
+    padding: 10px 20px;
+    display: block;
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.nav-link:hover, .nav-link.active {
+    background: #34495e;
+    border-left: 4px solid #007bff;
+    color: white;
+}
+.main-content {
+    flex-grow: 1;
+    padding: 20px; /* Padding for the main area */
+}
+
+/* --- Header Bar (Logout & User Info Fix) --- */
+.header-bar {
+    background: #ffffff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center; 
+    width: 100%;
+}
+.header-bar p {
+    margin: 0; 
+    font-size: 1em; /* Adjusted size */
+    font-weight: normal; 
+    color: #555;
+    white-space: nowrap;
+}
+
+/* --- Logout Button Positioning Fix (CRITICAL) --- */
+.logout-btn {
+    background-color: #dc3545; 
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    color: white;
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-left: auto; /* Pushes the button to the far right */
+    display: flex; 
+    align-items: center;
+    gap: 5px;
+}
+.logout-btn:hover {
+    background-color: #c82333;
+}
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* --- Form Styles (Restored) --- */
+input[type="text"], input[type="password"], input[type="date"], textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 16px;
+}
+button:hover {
+    background-color: #0056b3;
+}
+.upload-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 16px;
+    display: inline-block;
+    text-align: center;
+}
+
+.upload-btn:hover,
+button:hover {
+    background-color: #0056b3;
+}
+
+
+/* --- Notice Display (Restored Look) --- */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+#search-bar {
+    flex-grow: 1;
+}
+.notices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+.notice-card {
+    border: 1px solid #e0e0e0;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    background-color: #f9f9f9;
+    position: relative;
+    border-left: 5px solid;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.notice-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+.notice-card h3 {
+    margin-top: 0;
+    color: #007bff;
+}
+.notice-card small {
+    display: block;
+    margin-top: 5px;
+    color: #888;
+    font-size: 0.8em;
+}
+/* Admin Delete Button */
+.delete-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #dc3545; 
+    font-size: 1.5em; 
+    line-height: 1;
+    z-index: 10;
+}
+
+/* --- Settings Panel Styling --- */
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.setting-card {
+    background: #fcfcfc;
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s;
+}
+
+.setting-card:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.setting-card h3 {
+    font-size: 1.2em;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.setting-card h3 i {
+    margin-right: 8px;
+    color: #007bff;
+}
+/* Category Colors */
+.Exam { border-left-color: #ffc107; }
+.Event { border-left-color: #28a745; }
+.Holiday { border-left-color: #17a2b8; }
+.General { border-left-color: #6c757d; }
+
+/* --- Login Page Split Layout & Theme (DOES NOT AFFECT DASHBOARD) --- */
+
+.login-page-wrapper {
+    /* Override dashboard body styles when on the login page */
+    display: flex; 
+    justify-content: flex-start; 
+    align-items: stretch; /* Stretch content vertically */
+    min-height: 100vh;
+    padding: 0; /* Remove padding */
+    background-color: #f4f7f9;
+}
+
+.login-split-container {
+    display: flex;
+    width: 100vw; 
+    height: 100vh; 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 1. VISUAL SIDE (Left Panel) */
+.login-visual-side {
+    flex: 1; 
+    background: linear-gradient(135deg, #007bff, #0056b3); /* Deep Blue Gradient */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+}
+
+.greeting-box {
+    text-align: center;
+    padding: 30px;
+    border: 3px solid rgba(255, 255, 255, 0.5); /* Glowing border effect */
+    border-radius: 10px;
+    backdrop-filter: blur(5px); 
+    background: rgba(0, 0, 0, 0.2); 
+    animation: pulse 5s infinite alternate; /* Subtle breathing animation */
+}
+.greeting-box h1 {
+    color: white;
+    font-size: 2.5em;
+    margin-top: 10px;
+}
+.greeting-box i {
+    color: #ff9800; /* Accent color for the icon */
+}
+.back-link {
+    position: absolute;
+    bottom: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.3s;
+}
+.back-link:hover {
+    color: white;
+}
+
+/* 2. FORM SIDE (Right Panel) */
+.login-form-side {
+    flex: 1; 
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
+.login-form-card {
+    /* Override general container rules for a tight form */
+    max-width: 400px;
+    padding: 0; 
+    box-shadow: none; 
+    text-align: center;
+}
+.login-form-card h2 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+/* --- Form Input Styling (Modern) --- */
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 15px 0;
+    padding: 5px 10px;
+    transition: border-color 0.3s;
+}
+.input-group:focus-within {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+.input-group input {
+    border: none;
+    padding: 10px 0;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+.input-group input:focus {
+    outline: none;
+}
+.input-group i {
+    color: #999;
+    margin-right: 10px;
+}
+
+/* --- Submit Button --- */
+.submit-btn {
+    width: 100%;
+    background-color: #ff9800; /* Orange accent */
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 15px;
+    margin-top: 20px;
+}
+.submit-btn:hover {
+    background-color: #e68900;
+}
+
+/* --- Keyframe for Crazy Feature --- */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 5px rgba(255, 255, 255, 0.1);
+    }
+}

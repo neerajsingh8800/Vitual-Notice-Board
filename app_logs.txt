@@ -1,0 +1,6 @@
+--- System Log File (app_logs.txt) ---
+[2025-10-03 10:15:01] INFO: Database connected successfully.
+[2025-10-03 10:15:20] SUCCESS: Admin (ID 0) logged in.
+[2025-10-03 10:15:45] UPLOAD: File 'new_schedule.pdf' saved to uploads/.
+[2025-10-03 10:16:05] WARNING: Failed login attempt by user 'hacker'.
+[2025-10-03 10:17:10] DELETE: Schedule ID 4 removed by Admin.
